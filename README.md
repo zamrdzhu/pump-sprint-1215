@@ -17,12 +17,12 @@ one slot is gone before an order can fill. The bot therefore only
 trades buying pressure that has already persisted for hundreds of
 slots:
 
-- **Core lane (about 0.18 SOL, scaled by signal strength and capped
+- **Core lane (about 0.28 SOL, scaled by signal strength and capped
   by the per-order reserve cap):** coins 250–7500 slots old with
   10–45 SOL of real reserve — liquid, but well short of the roughly
-  85 SOL graduation zone — trading within 6% of their peak reserve,
-  with trailing-360-slot buy volume at least 3.5x sell volume and at
-  least 2.5 SOL, from 10+ distinct buyers, no single buyer over 55%
+  85 SOL graduation zone — trading within 7% of their peak reserve,
+  with trailing-360-slot buy volume at least 3.2x sell volume and at
+  least 2.2 SOL, from 9+ distinct buyers, no single buyer over 60%
   of the buy volume, and no heavy net outflow in the last 90 slots.
 - **Pace lane (minimum 0.012 SOL):** the same shape with looser
   thresholds, switched on only while the count of distinct coins

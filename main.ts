@@ -53,11 +53,11 @@ interface Lane {
 const CORE: Lane = {
   youngest: 250, oldest: 7_500,
   minReserve: 10, maxReserve: 45,
-  minBuyToSell: 3.5, minBuySol: 2.5, minBuyers: 10, minBuys: 10,
-  maxBuyerShare: 0.55, peakFraction: 0.94, minRecentNet: -0.1,
-  baseStake: 0.18, takeProfit: 0.65, stopLoss: 0.1,
-  maxHold: 900, stallAfter: 350,
-  trailArmReturn: 0.22, trailPeakFraction: 0.925,
+  minBuyToSell: 3.2, minBuySol: 2.2, minBuyers: 9, minBuys: 10,
+  maxBuyerShare: 0.6, peakFraction: 0.93, minRecentNet: -0.2,
+  baseStake: 0.28, takeProfit: 0.9, stopLoss: 0.1,
+  maxHold: 1_100, stallAfter: 450,
+  trailArmReturn: 0.3, trailPeakFraction: 0.91,
 };
 
 const PACE: Lane = {
@@ -360,7 +360,7 @@ function decideOrders(batch: BatchMsg): OutOrder[] {
     else if (heldFor >= lane.maxHold) exit = true;
     else if (peakGain >= lane.trailArmReturn &&
         coin.virtualSol <= holding.peakVirtualSol * lane.trailPeakFraction) exit = true;
-    else if (heldFor >= lane.stallAfter && gain < -0.02) exit = true;
+    else if (heldFor >= lane.stallAfter && gain < 0) exit = true;
     else if (slot - coin.lastTradeSlot > 450 && gain < 0.02) exit = true;
     else if (heldFor >= 100 && gain < 0.04) {
       const demand = measureDemand(coin, slot);
