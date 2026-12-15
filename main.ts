@@ -28,8 +28,6 @@ const REENTRY_COOLDOWN = 2_500;
 const BUYS_PER_COIN_LIMIT = 2;
 const PACE_COIN_GOAL = 26;
 const PACE_SLOTS_PER_COIN = 2_400;
-const BUYING_STOPS_AFTER = 51_500;
-const FLATTEN_AFTER = 52_800;
 
 interface Lane {
   youngest: number;
@@ -357,8 +355,7 @@ function decideOrders(batch: BatchMsg): OutOrder[] {
       : 0;
 
     let exit = false;
-    if (elapsed >= FLATTEN_AFTER) exit = true;
-    else if (gain >= lane.takeProfit) exit = true;
+    if (gain >= lane.takeProfit) exit = true;
     else if (gain <= -lane.stopLoss) exit = true;
     else if (heldFor >= lane.maxHold) exit = true;
     else if (peakGain >= lane.trailArmReturn &&
@@ -378,8 +375,6 @@ function decideOrders(batch: BatchMsg): OutOrder[] {
       });
     }
   }
-
-  if (elapsed >= BUYING_STOPS_AFTER) return orders;
 
   // The pace lane only trades while distinct-coin coverage lags the
   // schedule that clears the guardrail with room to spare.

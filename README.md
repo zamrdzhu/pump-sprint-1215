@@ -31,8 +31,7 @@ slots:
 - **Exits are mechanical:** take-profit, stop-loss, a trailing exit
   once a position has run, a time stop, stall and inactivity exits, a
   flow-reversal exit when recent selling overwhelms buying against a
-  position that is not comfortably green, and a final flatten near
-  the end of the six-hour window so round trips complete. At most
+  position that is not comfortably green. At most
   five positions open at once, a cooldown after selling a coin, and
   at most two buys of the same coin.
 
