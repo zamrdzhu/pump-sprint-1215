@@ -53,10 +53,10 @@ interface Lane {
 }
 
 const CORE: Lane = {
-  youngest: 300, oldest: 8_000,
-  minReserve: 12, maxReserve: 48,
-  minBuyToSell: 4, minBuySol: 3, minBuyers: 12, minBuys: 14,
-  maxBuyerShare: 0.5, peakFraction: 0.95, minRecentNet: 0.2,
+  youngest: 250, oldest: 7_500,
+  minReserve: 10, maxReserve: 45,
+  minBuyToSell: 3.2, minBuySol: 2.2, minBuyers: 9, minBuys: 10,
+  maxBuyerShare: 0.6, peakFraction: 0.93, minRecentNet: -0.2,
   baseStake: 0.28, takeProfit: 0.9, stopLoss: 0.1,
   maxHold: 1_100, stallAfter: 450,
   trailArmReturn: 0.3, trailPeakFraction: 0.91,
@@ -64,9 +64,9 @@ const CORE: Lane = {
 
 const PACE: Lane = {
   youngest: 250, oldest: 8_000,
-  minReserve: 9, maxReserve: 50,
-  minBuyToSell: 2.2, minBuySol: 1.4, minBuyers: 9, minBuys: 9,
-  maxBuyerShare: 0.55, peakFraction: 0.91, minRecentNet: -0.3,
+  minReserve: 8, maxReserve: 48,
+  minBuyToSell: 1.8, minBuySol: 1, minBuyers: 7, minBuys: 7,
+  maxBuyerShare: 0.65, peakFraction: 0.89, minRecentNet: -0.6,
   baseStake: SMALLEST_STAKE_SOL, takeProfit: 0.18, stopLoss: 0.08,
   maxHold: 650, stallAfter: 350,
   trailArmReturn: 0.2, trailPeakFraction: 0.93,
@@ -384,7 +384,7 @@ function decideOrders(batch: BatchMsg): OutOrder[] {
   // The pace lane only trades while distinct-coin coverage lags the
   // schedule that clears the guardrail with room to spare.
   const paceGoalNow = Math.min(
-    PACE_COIN_GOAL, Math.floor(elapsed / PACE_SLOTS_PER_COIN));
+    PACE_COIN_GOAL, 3 + Math.floor(elapsed / PACE_SLOTS_PER_COIN));
   const paceLaneOn =
     roundTrippedCoins.size + held.size + awaitingBuy.size < paceGoalNow;
 
